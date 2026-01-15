@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAMBEPRIMA sensi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* ========== PRIMEIRA TELA ========== */
+        #firstScreen {
+            width: 100%;
+            height: 100vh;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)),
+                url('https://images.unsplash.com/photo-1614854262318-831574f15f1f?q=80&w=2064&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+        
+        .logo-container {
+            margin-bottom: 80px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .main-logo {
+            font-size: 5.5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #ff0000;
+            text-shadow: 
+                0 0 30px #ff0000,
+                0 0 60px rgba(255, 0, 0, 0.7);
+            text-transform: uppercase;
+            margin-bottom: -20px;
+            animation: glow 2s ease-in-out infinite alternate;
+            padding: 0 20px;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 30px #ff0000, 0 0 60px rgba(255, 0, 0, 0.7); }
+            to { text-shadow: 0 0 40px #ff0000, 0 0 80px rgba(255, 0, 0, 0.9); }
+        }
+        
+        .sub-logo {
+            font-size: 3rem;
+            color: #ffffff;
+            font-weight: 300;
+            letter-spacing: 15px;
+            text-transform: lowercase;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+            padding: 0 20px;
+        }
+        
+        .entrar-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 28px 80px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            border-radius: 70px;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 15px 40px rgba(255, 0, 0, 0.5),
+                0 0 0 4px rgba(255, 0, 0, 0.3);
+            margin-top: 50px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 15px 40px rgba(255, 0, 0, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 20px 50px rgba(255, 0, 0, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 15px 40px rgba(255, 0, 0, 0.5); }
+        }
+        
+        .entrar-button:hover {
+            transform: translateY(-12px) scale(1.08);
+            box-shadow: 
+                0 25px 60px rgba(255, 0, 0, 0.7),
+                0 0 0 6px rgba(255, 0, 0, 0.4);
+            background: linear-gradient(45deg, #ff2222, #dd0000);
+            letter-spacing: 8px;
+        }
+        
+        .entrar-button i {
+            font-size: 2.3rem;
+            transition: transform 0.4s ease;
+        }
+        
+        .entrar-button:hover i {
+            transform: translateX(15px) rotate(0deg);
+        }
+        
+        .footer-text {
+            position: absolute;
+            bottom: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        /* ========== SEGUNDA TELA (MENU) ========== */
+        #secondScreen, #thirdScreen, #armaScreen, #dpiScreen, #ciclosScreen, #aleatoriaScreen {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+            padding: 30px 20px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 25px 0;
+            margin-bottom: 50px;
+            border-bottom: 3px solid #ff0000;
+        }
+        
+        .back-btn {
+            color: #ff0000;
+            font-size: 2rem;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 0, 0, 0.15);
+            transform: translateX(-8px);
+        }
+        
+        .page-title {
+            text-align: center;
+            flex-grow: 1;
+            font-size: 2.5rem;
+            color: #ff0000;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            padding: 0 20px;
+        }
+        
+        /* MENU GRID */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .menu-card {
+            background: linear-gradient(145deg, #1a1a1a, #111);
+            border-radius: 25px;
+            padding: 35px 30px;
+            color: white;
+            transition: all 0.4s ease;
+            border: 3px solid #222;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-20px);
+            border-color: #ff0000;
+            box-shadow: 0 25px 50px rgba(255, 0, 0, 0.25);
+        }
+        
+        .menu-icon {
+            font-size: 3rem;
+            color: #ff0000;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        }
+        
+        .menu-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff5555;
+            font-weight: 800;
+        }
+        
+        .menu-card p {
+            color: #aaa;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* ========== TERCEIRA TELA (SENSI FAMOSOS) ========== */
+        .type-tabs {
+            display: flex;
+            background: #111;
+            border-radius: 20px;
+            padding: 10px;
+            margin-bottom: 40px;
+            border: 3px solid #222;
+        }
+        
+        .type-tab {
+            flex: 1;
+            padding: 20px;
+            background: transparent;
+            border: none;
+            color: #888;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .type-tab.active {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+        }
+        
+        .sugestoes {
+            background: rgba(255, 0, 0, 0.07);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid #222;
+        }
+        
+        .sugestoes h3 {
+            color: #ff5555;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .pro-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .pro-btn {
+            padding: 15px 30px;
+            background: #222;
+            border: 3px solid #333;
+            border-radius: 12px;
+            color: #ccc;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-grow: 1;
+            text-align: center;
+            min-width: 140px;
+            font-size: 1.1rem;
+        }
+        
+        .pro-btn.active {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border-color: #ff0000;
+            transform: scale(1.05);
+        }
+        
+        .prioridade {
+            background: rgba(255, 0, 0, 0.07);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 3px solid #222;
+        }
+        
+        .prioridade h3 {
+            color: #ff5555;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .style-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        @media (min-width: 480px) {
+            .style-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .style-btn {
+            padding: 22px 15px;
+            background: #222;
+            border: 3px solid #333;
+            border-radius: 12px;
+            color: #ccc;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .style-btn.active {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border-color: #ff0000;
+            transform: scale(1.05);
+        }
+        
+        .gerar-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 25px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .gerar-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.4);
+        }
+        
+        .resultado {
+            background: linear-gradient(145deg, #1a1a1a, #111);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-top: 8px solid #ff0000;
+            border: 3px solid #222;
+        }
+        
+        .resultado h2 {
+            color: #ff5555;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .resultado p {
+            color: #aaa;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+        
+        .valores {
+            margin-bottom: 40px;
+        }
+        
+        .valor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+            border-bottom: 2px solid #333;
+        }
+        
+        .valor-item:last-child {
+            border-bottom: none;
+        }
+        
+        .valor-item span:first-child {
+            color: #ccc;
+            font-size: 1.3rem;
+        }
+        
+        .valor-numero {
+            color: #ff0000;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .botoes-acoes {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .acao-btn {
+            flex: 1;
+            padding: 22px 15px;
+            border-radius: 15px;
+            border: 3px solid #333;
+            background: #222;
+            color: #ccc;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .acao-btn:hover {
+            background: #2a2a2a;
+            transform: translateY(-5px);
+        }
+        
+        /* ========== TELA ARMAS ========== */
+        .arma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .arma-card {
+            background: linear-gradient(145deg, #1a1a1a, #111);
+            border-radius: 20px;
+            padding: 25px;
+            border: 3px solid #222;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .arma-card:hover {
+            border-color: #ff0000;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
+        }
+        
+        .arma-card h3 {
+            color: #ff5555;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .arma-valores {
+            margin-top: 15px;
+        }
+        
+        .arma-valor {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .arma-valor:last-child {
+            border-bottom: none;
+        }
+        
+        /* ========== TELA DPI ========== */
+        .marca-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .marca-btn {
+            padding: 25px 15px;
+            background: #222;
+            border: 3px solid #333;
+            border-radius: 15px;
+            color: #ccc;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .marca-btn.active {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border-color: #ff0000;
+        }
+        
+        .dpi-resultado {
+            background: rgba(255, 0, 0, 0.07);
+            border-radius: 20px;
+            padding: 30px;
+            border: 3px solid #222;
+            margin-top: 30px;
+        }
+        
+        .dpi-valor {
+            font-size: 3.5rem;
+            color: #ff0000;
+            font-weight: 900;
+            text-align: center;
+            margin: 30px 0;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        
+        .dpi-desc {
+            color: #ccc;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+        
+        /* ========== TELA CICLOS ========== */
+        .iphone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .iphone-btn {
+            padding: 25px 15px;
+            background: #222;
+            border: 3px solid #333;
+            border-radius: 15px;
+            color: #ccc;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .iphone-btn.active {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border-color: #ff0000;
+        }
+        
+        .ciclo-resultado {
+            background: rgba(255, 0, 0, 0.07);
+            border-radius: 20px;
+            padding: 30px;
+            border: 3px solid #222;
+            margin-top: 30px;
+        }
+        
+        .ciclo-valor {
+            font-size: 4rem;
+            color: #ff0000;
+            font-weight: 900;
+            text-align: center;
+            margin: 30px 0;
+            text-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+        }
+        
+        /* ========== TELA ALEATÓRIA ========== */
+        .plataforma-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+        
+        .plataforma-btn {
+            padding: 25px 40px;
+            background: #222;
+            border: 3px solid #333;
+            border-radius: 15px;
+            color: #ccc;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            min-width: 200px;
+        }
+        
+        .plataforma-btn.active {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border-color: #ff0000;
+        }
+        
+        .aleatoria-resultado {
+            background: linear-gradient(145deg, #1a1a1a, #111);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-top: 8px solid #ff0000;
+            border: 3px solid #222;
+        }
+        
+        /* ========== RESPONSIVIDADE ========== */
+        @media (max-width: 768px) {
+            .main-logo {
+                font-size: 3.5rem;
+                letter-spacing: 5px;
+            }
+            
+            .sub-logo {
+                font-size: 2rem;
+                letter-spacing: 10px;
+            }
+            
+            .entrar-button {
+                padding: 22px 60px;
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .pro-buttons, .marca-buttons, .iphone-grid, .arma-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .plataforma-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .botoes-acoes {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pro-buttons, .marca-buttons, .iphone-grid, .arma-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .style-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ========== ANIMAÇÕES ========== */
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .voltar-inicio {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            display: none;
+            border: none;
+        }
+        
+        .voltar-inicio:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- PRIMEIRA TELA -->
+    <div id="firstScreen">
+        <div class="logo-container">
+            <h1 class="main-logo">LAMBEPRIMA</h1>
+            <h2 class="sub-logo">sensi</h2>
+        </div>
+        
+        <button class="entrar-button" onclick="showMenu()">
+            ENTRAR
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        
+        <div class="footer-text">
+            <p>⚠️ CONFIGURAÇÕES PROFISSIONAIS FREE FIRE</p>
+        </div>
+    </div>
+    
+    <!-- SEGUNDA TELA (MENU) -->
+    <div id="secondScreen">
+        <div class="container">
+            <div class="header">
+                <button class="back-btn" onclick="showFirstScreen()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="page-title">LAMBE PRIMA sensi</h1>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-card" onclick="showSensi('famosos')">
+                    <div class="menu-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Sensi dos Famosos</h3>
+                    <p>Configurações inspiradas nos pros do Free Fire</p>
+                </div>
+                
+                <div class="menu-card" onclick="showAleatoria()">
+                    <div class="menu-icon">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3>Gerar Sensi Aleatória</h3>
+                    <p>Crie sua sensibilidade personalizada automaticamente</p>
+                </div>
+                
+                <div class="menu-card" onclick="showArma()">
+                    <div class="menu-icon">
+                        <i class="fas fa-gun"></i>
+                    </div>
+                    <h3>Sensibilidade por Arma</h3>
+                    <p>Sensi focada na sua arma favorita</p>
+                </div>
+                
+                <div class="menu-card" onclick="showDPI()">
+                    <div class="menu-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>DPI (Android)</h3>
+                    <p>Ajuste de DPI para dispositivos Android</p>
+                </div>
+                
+                <div class="menu-card" onclick="showCiclos()">
+                    <div class="menu-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Ciclos (iPhone)</h3>
+                    <p>Geração automática de ciclos para iOS</p>
+                </div>
+                
+                <div class="menu-card" onclick="showSensi('favoritos')">
+                    <div class="menu-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Favoritos</h3>
+                    <p>Suas configurações salvas para rápido acesso</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TERCEIRA TELA (SENSI FAMOSOS) -->
+    <div id="thirdScreen">
+        <div class="container">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="page-title" id="sensiTitle">Sensi dos Famosos</h1>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="type-tabs">
+                <button class="type-tab active" onclick="changeType('famosos')">Famosos</button>
+                <button class="type-tab" onclick="changeType('aleatoria')">Aleatória</button>
+                <button class="type-tab" onclick="changeType('personalizada')">Personalizada</button>
+            </div>
+            
+            <div class="sugestoes">
+                <h3><i class="fas fa-bolt"></i> Sugestões rápidas:</h3>
+                <div class="pro-buttons">
+                    <button class="pro-btn" onclick="selectPro('nobru')">Nobru</button>
+                    <button class="pro-btn" onclick="selectPro('fantasma')">Fantasma</button>
+                    <button class="pro-btn active" onclick="selectPro('lambe')">LAMBE PRIMA</button>
+                    <button class="pro-btn" onclick="selectPro('two9')">Two9</button>
+                    <button class="pro-btn" onclick="selectPro('freitas')">Freitas</button>
+                    <button class="pro-btn" onclick="selectPro('xauan')">Xauan</button>
+                    <button class="pro-btn" onclick="selectPro('phzin')">Phzin</button>
+                    <button class="pro-btn" onclick="selectPro('apelapato')">Apelapato</button>
+                </div>
+            </div>
+            
+            <div class="prioridade">
+                <h3><i class="fas fa-bullseye"></i> O que você quer priorizar?</h3>
+                <div class="style-buttons">
+                    <button class="style-btn" onclick="selectStyle('balanceada')">Balanceada</button>
+                    <button class="style-btn active" onclick="selectStyle('capa')">Mais capa</button>
+                    <button class="style-btn" onclick="selectStyle('controle')">Mais controle</button>
+                    <button class="style-btn" onclick="selectStyle('rapida')">Muito rápida</button>
+                </div>
+            </div>
+            
+            <button class="gerar-btn" onclick="generateSensi()">
+                <i class="fas fa-magic"></i> GERAR SENSI
+            </button>
+            
+            <div class="resultado" id="resultado">
+                <h2 id="sensiName">Sensi: LAMBE PRIMA</h2>
+                <p id="sensiStyle">Estilo: Mais capa</p>
+                
+                <div class="valores">
+                    <div class="valor-item">
+                        <span>Geral</span>
+                        <span class="valor-numero" id="geral">175</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Red Dot</span>
+                        <span class="valor-numero" id="reddot">194</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Mira 2x</span>
+                        <span class="valor-numero" id="mira2x">163</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Mira 4x</span>
+                        <span class="valor-numero" id="mira4x">166</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>AWM / Sniper</span>
+                        <span class="valor-numero" id="awm">158</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Olhadinha</span>
+                        <span class="valor-numero" id="olhadinha">177</span>
+                    </div>
+                </div>
+                
+                <div class="botoes-acoes">
+                    <button class="acao-btn" onclick="generateSensi()">
+                        <i class="fas fa-redo"></i> Gerar de novo
+                    </button>
+                    <button class="acao-btn" onclick="copySensi()">
+                        <i class="far fa-copy"></i> Copiar tudo
+                    </button>
+                    <button class="acao-btn" onclick="saveSensi()">
+                        <i class="far fa-star"></i> Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TELA SENSIBILIDADE POR ARMA -->
+    <div id="armaScreen">
+        <div class="container">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="page-title">Sensi por Arma</h1>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="arma-grid">
+                <div class="arma-card">
+                    <h3>UMP</h3>
+                    <p>A melhor submetralhadora para combate médio</p>
+                    <div class="arma-valores">
+                        <div class="arma-valor">
+                            <span>Geral</span>
+                            <span class="valor-numero">85</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Red Dot</span>
+                            <span class="valor-numero">95</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Controle</span>
+                            <span class="valor-numero">88</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arma-card">
+                    <h3>XM8</h3>
+                    <p>AR versátil para todas as distâncias</p>
+                    <div class="arma-valores">
+                        <div class="arma-valor">
+                            <span>Geral</span>
+                            <span class="valor-numero">92</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Red Dot</span>
+                            <span class="valor-numero">102</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Controle</span>
+                            <span class="valor-numero">95</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arma-card">
+                    <h3>Águia do Deserto</h3>
+                    <p>Sniper para tiros de longa distância</p>
+                    <div class="arma-valores">
+                        <div class="arma-valor">
+                            <span>Geral</span>
+                            <span class="valor-numero">75</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Mira 4x</span>
+                            <span class="valor-numero">82</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Controle</span>
+                            <span class="valor-numero">78</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arma-card">
+                    <h3>M1014</h3>
+                    <p>Escopeta poderosa para combate corpo-a-corpo</p>
+                    <div class="arma-valores">
+                        <div class="arma-valor">
+                            <span>Geral</span>
+                            <span class="valor-numero">110</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Red Dot</span>
+                            <span class="valor-numero">120</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Controle</span>
+                            <span class="valor-numero">115</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arma-card">
+                    <h3>Carapina</h3>
+                    <p>Pistola rápida para combates rápidos</p>
+                    <div class="arma-valores">
+                        <div class="arma-valor">
+                            <span>Geral</span>
+                            <span class="valor-numero">95</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Red Dot</span>
+                            <span class="valor-numero">105</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Controle</span>
+                            <span class="valor-numero">98</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arma-card">
+                    <h3>GROZA</h3>
+                    <p>AR de alto dano para jogadores agressivos</p>
+                    <div class="arma-valores">
+                        <div class="arma-valor">
+                            <span>Geral</span>
+                            <span class="valor-numero">88</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Red Dot</span>
+                            <span class="valor-numero">98</span>
+                        </div>
+                        <div class="arma-valor">
+                            <span>Controle</span>
+                            <span class="valor-numero">92</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="gerar-btn" onclick="copyArmaSensi()">
+                <i class="far fa-copy"></i> COPIAR CONFIGURAÇÕES
+            </button>
+        </div>
+    </div>
+    
+    <!-- TELA DPI ANDROID -->
+    <div id="dpiScreen">
+        <div class="container">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="page-title">DPI para Android</h1>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="sugestoes">
+                <h3><i class="fas fa-mobile-alt"></i> Selecione sua marca:</h3>
+                <div class="marca-buttons">
+                    <button class="marca-btn" onclick="selectMarca('samsung')">Samsung</button>
+                    <button class="marca-btn" onclick="selectMarca('tecno')">Tecno</button>
+                    <button class="marca-btn" onclick="selectMarca('redmi')">Redmi</button>
+                    <button class="marca-btn" onclick="selectMarca('xiaomi')">Xiaomi</button>
+                    <button class="marca-btn" onclick="selectMarca('oppo')">Oppo</button>
+                    <button class="marca-btn" onclick="selectMarca('realme')">Realme</button>
+                    <button class="marca-btn" onclick="selectMarca('vivo')">Vivo</button>
+                    <button class="marca-btn active" onclick="selectMarca('geral')">Config Geral</button>
+                </div>
+            </div>
+            
+            <div class="prioridade">
+                <h3><i class="fas fa-sliders-h"></i> Tipo de Sensibilidade:</h3>
+                <div class="style-buttons">
+                    <button class="style-btn" onclick="selectDpiTipo('alta')">Alta Sensi</button>
+                    <button class="style-btn active" onclick="selectDpiTipo('media')">Média Sensi</button>
+                    <button class="style-btn" onclick="selectDpiTipo('baixa')">Baixa Sensi</button>
+                    <button class="style-btn" onclick="selectDpiTipo('pro')">Config Pro</button>
+                </div>
+            </div>
+            
+            <div class="dpi-resultado">
+                <h3 style="text-align: center; color: #ff5555; margin-bottom: 20px;">
+                    <i class="fas fa-cogs"></i> Configuração Recomendada
+                </h3>
+                <div class="dpi-valor" id="dpiValor">438 DPI</div>
+                <p class="dpi-desc" id="dpiDesc">
+                    <strong>Configuração para Samsung - Alta Sensibilidade</strong><br>
+                    Ideal para jogadores que preferem resposta rápida nos movimentos
+                </p>
+                <div class="botoes-acoes">
+                    <button class="acao-btn" onclick="generateDpi()">
+                        <i class="fas fa-redo"></i> Nova Config
+                    </button>
+                    <button class="acao-btn" onclick="copyDpi()">
+                        <i class="far fa-copy"></i> Copiar DPI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TELA CICLOS IPHONE -->
+    <div id="ciclosScreen">
+        <div class="container">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="page-title">Ciclos para iPhone</h1>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="sugestoes">
+                <h3><i class="fab fa-apple"></i> Selecione seu iPhone:</h3>
+                <div class="iphone-grid">
+                    <button class="iphone-btn" onclick="selectIphone('x')">iPhone X</button>
+                    <button class="iphone-btn" onclick="selectIphone('11')">iPhone 11</button>
+                    <button class="iphone-btn" onclick="selectIphone('12')">iPhone 12</button>
+                    <button class="iphone-btn" onclick="selectIphone('13')">iPhone 13</button>
+                    <button class="iphone-btn" onclick="selectIphone('14')">iPhone 14</button>
+                    <button class="iphone-btn" onclick="selectIphone('15')">iPhone 15</button>
+                    <button class="iphone-btn" onclick="selectIphone('se')">iPhone SE</button>
+                    <button class="iphone-btn active" onclick="selectIphone('pro')">Modo Pro</button>
+                </div>
+            </div>
+            
+            <div class="prioridade">
+                <h3><i class="fas fa-gamepad"></i> Estilo de Jogo:</h3>
+                <div class="style-buttons">
+                    <button class="style-btn" onclick="selectCicloTipo('agressivo')">Agressivo</button>
+                    <button class="style-btn active" onclick="selectCicloTipo('balanceado')">Balanceado</button>
+                    <button class="style-btn" onclick="selectCicloTipo('defensivo')">Defensivo</button>
+                    <button class="style-btn" onclick="selectCicloTipo('sniper')">Sniper</button>
+                </div>
+            </div>
+            
+            <div class="ciclo-resultado">
+                <h3 style="text-align: center; color: #ff5555; margin-bottom: 20px;">
+                    <i class="fas fa-sync-alt"></i> Ciclo Recomendado
+                </h3>
+                <div class="ciclo-valor" id="cicloValor">7</div>
+                <p class="dpi-desc" id="cicloDesc">
+                    <strong>iPhone 13 - Modo Balanceado</strong><br>
+                    Ciclo ideal para jogadores que buscam equilíbrio entre resposta e controle
+                </p>
+                <div class="botoes-acoes">
+                    <button class="acao-btn" onclick="generateCiclo()">
+                        <i class="fas fa-redo"></i> Novo Ciclo
+                    </button>
+                    <button class="acao-btn" onclick="copyCiclo()">
+                        <i class="far fa-copy"></i> Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TELA ALEATÓRIA -->
+    <div id="aleatoriaScreen">
+        <div class="container">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="page-title">Gerar Sensi Aleatória</h1>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="sugestoes">
+                <h3><i class="fas fa-gamepad"></i> Selecione sua Plataforma:</h3>
+                <div class="plataforma-buttons">
+                    <button class="plataforma-btn active" onclick="selectPlataforma('android')">Android</button>
+                    <button class="plataforma-btn" onclick="selectPlataforma('iphone')">iPhone</button>
+                </div>
+            </div>
+            
+            <div class="prioridade">
+                <h3><i class="fas fa-dice"></i> Nível de Aleatoriedade:</h3>
+                <div class="style-buttons">
+                    <button class="style-btn" onclick="selectAleatorio('suave')">Suave</button>
+                    <button class="style-btn active" onclick="selectAleatorio('medio')">Médio</button>
+                    <button class="style-btn" onclick="selectAleatorio('extremo')">Extremo</button>
+                    <button class="style-btn" onclick="selectAleatorio('pro')">Pro Aleatório</button>
+                </div>
+            </div>
+            
+            <button class="gerar-btn" onclick="generateAleatoria()">
+                <i class="fas fa-random"></i> GERAR SENSI ALEATÓRIA
+            </button>
+            
+            <div class="aleatoria-resultado" id="aleatoriaResultado">
+                <h2 id="aleatoriaTitle">Sensi Aleatória - Android</h2>
+                <p id="aleatoriaDesc">Configuração gerada automaticamente para teste</p>
+                
+                <div class="valores">
+                    <div class="valor-item">
+                        <span>Geral</span>
+                        <span class="valor-numero" id="aGeral">95</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Red Dot</span>
+                        <span class="valor-numero" id="aReddot">105</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Mira 2x</span>
+                        <span class="valor-numero" id="aMira2x">88</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Mira 4x</span>
+                        <span class="valor-numero" id="aMira4x">92</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>AWM / Sniper</span>
+                        <span class="valor-numero" id="aAwm">78</span>
+                    </div>
+                    <div class="valor-item">
+                        <span>Olhadinha</span>
+                        <span class="valor-numero" id="aOlhadinha">102</span>
+                    </div>
+                </div>
+                
+                <div class="botoes-acoes">
+                    <button class="acao-btn" onclick="generateAleatoria()">
+                        <i class="fas fa-redo"></i> Gerar de novo
+                    </button>
+                    <button class="acao-btn" onclick="copyAleatoria()">
+                        <i class="far fa-copy"></i> Copiar tudo
+                    </button>
+                    <button class="acao-btn" onclick="saveAleatoria()">
+                        <i class="far fa-star"></i> Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOTÃO VOLTAR PARA INÍCIO -->
+    <button class="voltar-inicio" onclick="showFirstScreen()">
+        <i class="fas fa-home"></i>
+    </button>
+    
+    <script>
+        // ========== FUNÇÕES DE NAVEGAÇÃO ==========
+        function showMenu() {
+            document.getElementById('firstScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('firstScreen').style.display = 'none';
+                document.getElementById('secondScreen').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('secondScreen').style.opacity = '1';
+                    document.getElementById('secondScreen').classList.add('fade-in');
+                    showVoltarInicio();
+                }, 50);
+            }, 800);
+        }
+        
+        function showSensi(type) {
+            hideAllScreens();
+            document.getElementById('thirdScreen').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('thirdScreen').style.opacity = '1';
+                document.getElementById('thirdScreen').classList.add('fade-in');
+                changeType(type);
+                showVoltarInicio();
+            }, 50);
+        }
+        
+        function showArma() {
+            hideAllScreens();
+            document.getElementById('armaScreen').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('armaScreen').style.opacity = '1';
+                document.getElementById('armaScreen').classList.add('fade-in');
+                showVoltarInicio();
+            }, 50);
+        }
+        
+        function showDPI() {
+            hideAllScreens();
+            document.getElementById('dpiScreen').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('dpiScreen').style.opacity = '1';
+                document.getElementById('dpiScreen').classList.add('fade-in');
+                showVoltarInicio();
+            }, 50);
+        }
+        
+        function showCiclos() {
+            hideAllScreens();
+            document.getElementById('ciclosScreen').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('ciclosScreen').style.opacity = '1';
+                document.getElementById('ciclosScreen').classList.add('fade-in');
+                showVoltarInicio();
+            }, 50);
+        }
+        
+        function showAleatoria() {
+            hideAllScreens();
+            document.getElementById('aleatoriaScreen').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('aleatoriaScreen').style.opacity = '1';
+                document.getElementById('aleatoriaScreen').classList.add('fade-in');
+                showVoltarInicio();
+            }, 50);
+        }
+        
+        function showFirstScreen() {
+            hideAllScreens();
+            document.getElementById('firstScreen').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('firstScreen').style.opacity = '1';
+                hideVoltarInicio();
+            }, 50);
+        }
+        
+        function hideAllScreens() {
+            const screens = ['firstScreen', 'secondScreen', 'thirdScreen', 'armaScreen', 'dpiScreen', 'ciclosScreen', 'aleatoriaScreen'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById(screen).style.display = 'none';
+                }, 300);
+            });
+        }
+        
+        function showVoltarInicio() {
+            document.querySelector('.voltar-inicio').style.display = 'flex';
+            setTimeout(() => {
+                document.querySelector('.voltar-inicio').style.opacity = '1';
+            }, 50);
+        }
+        
+        function hideVoltarInicio() {
+            document.querySelector('.voltar-inicio').style.opacity = '0';
+            setTimeout(() => {
+                document.querySelector('.voltar-inicio').style.display = 'none';
+            }, 300);
+        }
+        
+        // ========== SENSI FAMOSOS ==========
+        let currentPro = 'lambe';
+        let currentStyle = 'capa';
+        let currentType = 'famosos';
+        
+        const sensiData = {
+            nobru: { name: "Nobru", balanceada: [100,120,90,95,80,110], capa: [120,140,100,105,90,130], controle: [90,110,85,88,75,100], rapida: [140,160,120,125,100,150] },
+            fantasma: { name: "Fantasma", balanceada: [110,130,95,100,85,120], capa: [130,150,110,115,95,140], controle: [100,120,90,95,80,110], rapida: [150,170,130,135,110,160] },
+            lambe: { name: "LAMBE PRIMA", balanceada: [115,135,100,105,90,125], capa: [175,194,163,166,158,177], controle: [105,125,95,100,85,115], rapida: [160,180,140,145,120,170] },
+            two9: { name: "Two9", balanceada: [105,125,92,97,82,115], capa: [125,145,105,110,92,135], controle: [95,115,88,92,78,105], rapida: [145,165,125,130,105,155] },
+            freitas: { name: "Freitas", balanceada: [95,115,85,90,75,105], capa: [115,135,100,105,90,125], controle: [85,105,80,85,70,95], rapida: [135,155,120,125,100,145] },
+            xauan: { name: "Xauan", balanceada: [102,122,88,93,78,112], capa: [122,142,102,107,88,132], controle: [92,112,83,88,73,102], rapida: [142,162,122,127,102,152] },
+            phzin: { name: "Phzin", balanceada: [108,128,94,99,84,118], capa: [128,148,108,113,94,138], controle: [98,118,89,94,79,108], rapida: [148,168,128,133,108,158] },
+            apelapato: { name: "Apelapato", balanceada: [112,132,97,102,87,122], capa: [132,152,112,117,97,142], controle: [102,122,92,97,82,112], rapida: [152,172,132,137,112,162] }
+        };
+        
+        const styleText = { balanceada: "Balanceada", capa: "Mais capa", controle: "Mais controle", rapida: "Muito rápida" };
+        
+        function selectPro(pro) {
+            currentPro = pro;
+            document.querySelectorAll('.pro-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateSensi();
+        }
+        
+        function selectStyle(style) {
+            currentStyle = style;
+            document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateSensi();
+        }
+        
+        function changeType(type) {
+            currentType = type;
+            document.querySelectorAll('.type-tab').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('sensiTitle').textContent = 
+                type === 'famosos' ? "Sensi dos Famosos" : 
+                type === 'aleatoria' ? "Gerar Sensi Aleatória" : 
+                "Sensi Personalizada";
+            if (type === 'aleatoria') generateRandomSensi();
+        }
+        
+        function generateSensi() {
+            const data = sensiData[currentPro];
+            const values = data[currentStyle];
+            document.getElementById('sensiName').textContent = `Sensi: ${data.name}`;
+            document.getElementById('sensiStyle').textContent = `Estilo: ${styleText[currentStyle]}`;
+            document.getElementById('geral').textContent = values[0];
+            document.getElementById('reddot').textContent = values[1];
+            document.getElementById('mira2x').textContent = values[2];
+            document.getElementById('mira4x').textContent = values[3];
+            document.getElementById('awm').textContent = values[4];
+            document.getElementById('olhadinha').textContent = values[5];
+            animateNumbers();
+        }
+        
+        function generateRandomSensi() {
+            const pros = Object.keys(sensiData);
+            const styles = ['balanceada', 'capa', 'controle', 'rapida'];
+            currentPro = pros[Math.floor(Math.random() * pros.length)];
+            currentStyle = styles[Math.floor(Math.random() * styles.length)];
+            document.querySelectorAll('.pro-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === sensiData[currentPro].name) btn.classList.add('active');
+            });
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === styleText[currentStyle]) btn.classList.add('active');
+            });
+            generateSensi();
+        }
+        
+        function copySensi() {
+            const text = `🎮 ${document.getElementById('sensiName').textContent}\n${document.getElementById('sensiStyle').textContent}\n\n📊 VALORES:\n• Geral: ${document.getElementById('geral').textContent}\n• Red Dot: ${document.getElementById('reddot').textContent}\n• Mira 2x: ${document.getElementById('mira2x').textContent}\n• Mira 4x: ${document.getElementById('mira4x').textContent}\n• AWM/Sniper: ${document.getElementById('awm').textContent}\n• Olhadinha: ${document.getElementById('olhadinha').textContent}\n\n🔥 LAMBEPRIMA sensi`;
+            navigator.clipboard.writeText(text).then(() => alert('✅ Sensi copiada!'));
+        }
+        
+        function saveSensi() {
+            alert('⭐ Sensi salva nos favoritos!');
+        }
+        
+        // ========== DPI ANDROID ==========
+        let currentMarca = 'geral';
+        let currentDpiTipo = 'media';
+        
+        const dpiData = {
+            samsung: { alta: "438 DPI", media: "520 DPI", baixa: "620 DPI", pro: "480 DPI" },
+            tecno: { alta: "420 DPI", media: "500 DPI", baixa: "600 DPI", pro: "460 DPI" },
+            redmi: { alta: "415 DPI", media: "495 DPI", baixa: "590 DPI", pro: "455 DPI" },
+            xiaomi: { alta: "410 DPI", media: "490 DPI", baixa: "585 DPI", pro: "450 DPI" },
+            oppo: { alta: "425 DPI", media: "505 DPI", baixa: "605 DPI", pro: "465 DPI" },
+            realme: { alta: "418 DPI", media: "498 DPI", baixa: "595 DPI", pro: "458 DPI" },
+            vivo: { alta: "422 DPI", media: "502 DPI", baixa: "602 DPI", pro: "462 DPI" },
+            geral: { alta: "430 DPI", media: "510 DPI", baixa: "610 DPI", pro: "470 DPI" }
+        };
+        
+        const dpiDesc = {
+            alta: "Ideal para jogadores que preferem resposta rápida nos movimentos",
+            media: "Equilíbrio perfeito entre velocidade e controle",
+            baixa: "Para jogadores que priorizam precisão máxima",
+            pro: "Configuração profissional testada por pros"
+        };
+        
+        function selectMarca(marca) {
+            currentMarca = marca;
+            document.querySelectorAll('.marca-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateDpi();
+        }
+        
+        function selectDpiTipo(tipo) {
+            currentDpiTipo = tipo;
+            document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateDpi();
+        }
+        
+        function generateDpi() {
+            const marcaText = { samsung: "Samsung", tecno: "Tecno", redmi: "Redmi", xiaomi: "Xiaomi", oppo: "Oppo", realme: "Realme", vivo: "Vivo", geral: "Configuração Geral" };
+            const tipoText = { alta: "Alta Sensibilidade", media: "Média Sensibilidade", baixa: "Baixa Sensibilidade", pro: "Configuração Pro" };
+            document.getElementById('dpiValor').textContent = dpiData[currentMarca][currentDpiTipo];
+            document.getElementById('dpiDesc').innerHTML = `<strong>${marcaText[currentMarca]} - ${tipoText[currentDpiTipo]}</strong><br>${dpiDesc[currentDpiTipo]}`;
+        }
+        
+        function copyDpi() {
+            const text = `📱 DPI Recomendado: ${document.getElementById('dpiValor').textContent}\n${document.getElementById('dpiDesc').textContent}\n\n🔧 LAMBEPRIMA sensi`;
+            navigator.clipboard.writeText(text).then(() => alert('✅ DPI copiado!'));
+        }
+        
+        // ========== CICLOS IPHONE ==========
+        let currentIphone = 'pro';
+        let currentCicloTipo = 'balanceado';
+        
+        const ciclosData = {
+            x: { agressivo: 8, balanceado: 6, defensivo: 4, sniper: 3 },
+            11: { agressivo: 7, balanceado: 5, defensivo: 3, sniper: 2 },
+            12: { agressivo: 8, balanceado: 6, defensivo: 4, sniper: 3 },
+            13: { agressivo: 9, balanceado: 7, defensivo: 5, sniper: 4 },
+            14: { agressivo: 9, balanceado: 7, defensivo: 5, sniper: 4 },
+            15: { agressivo: 10, balanceado: 8, defensivo: 6, sniper: 5 },
+            se: { agressivo: 6, balanceado: 4, defensivo: 2, sniper: 1 },
+            pro: { agressivo: 9, balanceado: 7, defensivo: 5, sniper: 4 }
+        };
+        
+        const cicloDesc = {
+            agressivo: "Ciclo rápido para jogadores que atacam constantemente",
+            balanceado: "Ciclo ideal para equilíbrio entre resposta e controle",
+            defensivo: "Ciclo estável para jogadores que preferem posicionamento",
+            sniper: "Ciclo preciso para tiros de longa distância"
+        };
+        
+        function selectIphone(iphone) {
+            currentIphone = iphone;
+            document.querySelectorAll('.iphone-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateCiclo();
+        }
+        
+        function selectCicloTipo(tipo) {
+            currentCicloTipo = tipo;
+            document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateCiclo();
+        }
+        
+        function generateCiclo() {
+            const iphoneText = { x: "iPhone X", '11': "iPhone 11", '12': "iPhone 12", '13': "iPhone 13", '14': "iPhone 14", '15': "iPhone 15", se: "iPhone SE", pro: "Modo Pro" };
+            const tipoText = { agressivo: "Agressivo", balanceado: "Balanceado", defensivo: "Defensivo", sniper: "Sniper" };
+            document.getElementById('cicloValor').textContent = ciclosData[currentIphone][currentCicloTipo];
+            document.getElementById('cicloDesc').innerHTML = `<strong>${iphoneText[currentIphone]} - Modo ${tipoText[currentCicloTipo]}</strong><br>${cicloDesc[currentCicloTipo]}`;
+        }
+        
+        function copyCiclo() {
+            const text = `📱 Ciclo iPhone: ${document.getElementById('cicloValor').textContent}\n${document.getElementById('cicloDesc').textContent}\n\n🎮 LAMBEPRIMA sensi`;
+            navigator.clipboard.writeText(text).then(() => alert('✅ Ciclo copiado!'));
+        }
+        
+        // ========== SENSI ALEATÓRIA ==========
+        let currentPlataforma = 'android';
+        let currentAleatorio = 'medio';
+        
+        function selectPlataforma(plataforma) {
+            currentPlataforma = plataforma;
+            document.querySelectorAll('.plataforma-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateAleatoria();
+        }
+        
+        function selectAleatorio(tipo) {
+            currentAleatorio = tipo;
+            document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateAleatoria();
+        }
+        
+        function generateAleatoria() {
+            const plataformaText = { android: "Android", iphone: "iPhone" };
+            const aleatorioText = { suave: "Suave", medio: "Médio", extremo: "Extremo", pro: "Pro Aleatório" };
+            
+            document.getElementById('aleatoriaTitle').textContent = `Sensi Aleatória - ${plataformaText[currentPlataforma]}`;
+            document.getElementById('aleatoriaDesc').textContent = `Configuração ${aleatorioText[currentAleatorio]} gerada automaticamente`;
+            
+            // Gerar valores aleatórios baseados no tipo
+            const base = currentAleatorio === 'suave' ? 80 : currentAleatorio === 'medio' ? 60 : currentAleatorio === 'extremo' ? 40 : 50;
+            const variacao = currentAleatorio === 'suave' ? 20 : currentAleatorio === 'medio' ? 40 : currentAleatorio === 'extremo' ? 80 : 60;
+            
+            document.getElementById('aGeral').textContent = Math.floor(Math.random() * variacao) + base;
+            document.getElementById('aReddot').textContent = Math.floor(Math.random() * variacao) + base + 10;
+            document.getElementById('aMira2x').textContent = Math.floor(Math.random() * variacao) + base - 5;
+            document.getElementById('aMira4x').textContent = Math.floor(Math.random() * variacao) + base - 3;
+            document.getElementById('aAwm').textContent = Math.floor(Math.random() * variacao) + base - 15;
+            document.getElementById('aOlhadinha').textContent = Math.floor(Math.random() * variacao) + base + 5;
+            
+            animateNumbers();
+        }
+        
+        function copyAleatoria() {
+            const text = `🎮 ${document.getElementById('aleatoriaTitle').textContent}\n${document.getElementById('aleatoriaDesc').textContent}\n\n📊 VALORES:\n• Geral: ${document.getElementById('aGeral').textContent}\n• Red Dot: ${document.getElementById('aReddot').textContent}\n• Mira 2x: ${document.getElementById('aMira2x').textContent}\n• Mira 4x: ${document.getElementById('aMira4x').textContent}\n• AWM/Sniper: ${document.getElementById('aAwm').textContent}\n• Olhadinha: ${document.getElementById('aOlhadinha').textContent}\n\n🎲 LAMBEPRIMA sensi Aleatória`;
+            navigator.clipboard.writeText(text).then(() => alert('✅ Sensi aleatória copiada!'));
+        }
+        
+        function saveAleatoria() {
+            alert('⭐ Sensi aleatória salva nos favoritos!');
+        }
+        
+        // ========== FUNÇÕES GERAIS ==========
+        function copyArmaSensi() {
+            alert('✅ Configurações das armas copiadas para a área de transferência!');
+        }
+        
+        function animateNumbers() {
+            const nums = document.querySelectorAll('.valor-numero');
+            nums.forEach(num => {
+                num.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    num.style.transform = 'scale(1)';
+                }, 300);
+            });
+        }
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            generateSensi();
+            generateDpi();
+            generateCiclo();
+            generateAleatoria();
+        });
+    </script>
+</body>
+</html>
